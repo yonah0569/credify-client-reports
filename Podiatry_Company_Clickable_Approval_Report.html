@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Podiatry Company | Enrollment Approval Report</title>
+<style>
+:root{
+  --navy:#17194f;
+  --navy-2:#242765;
+  --teal:#2bb8c8;
+  --green:#138a5b;
+  --green-2:#e9f7f0;
+  --blue:#315ccf;
+  --blue-2:#edf2ff;
+  --amber:#aa670d;
+  --amber-2:#fff5df;
+  --red:#b23b50;
+  --red-2:#fff0f3;
+  --ink:#182033;
+  --muted:#6d7688;
+  --line:#e5eaf1;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --bg:#f2f5f9;
+  --shadow:0 8px 28px rgba(28,38,58,.07);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1320px;margin:0 auto;padding:22px}
+.header{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 21px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.logo{width:184px;max-width:35vw;height:auto;display:block}
+.header-divider{width:1px;height:44px;background:var(--line)}
+.header-copy{min-width:0}
+.header-copy h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-copy p{font-size:12px;color:var(--muted);margin:5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;gap:8px;flex:0 0 auto}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 13px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:7px;transition:.18s}
+.btn:hover{border-color:#cbd3df;background:#fbfcfe}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-2)}
+.hero{margin-top:15px;background:linear-gradient(130deg,var(--navy),#2a2d73);border-radius:22px;padding:26px 28px;color:white;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:64px solid rgba(43,184,200,.14);border-radius:50%;right:-95px;top:-135px}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#c6d0ef;font-weight:800}
+.hero h2{font-size:31px;line-height:1.12;letter-spacing:-.04em;margin:9px 0 9px;max-width:710px}
+.hero p{font-size:13px;line-height:1.6;color:#d9def2;margin:0;max-width:760px}
+.hero-summary{position:relative;z-index:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);border-radius:17px;padding:16px}
+.hero-summary-title{font-size:11px;color:#cad2eb;font-weight:750;margin-bottom:11px}
+.hero-summary-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px}
+.hero-summary-row:first-of-type{border-top:0}
+.hero-summary-row b{font-size:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:0 3px 14px rgba(28,38,58,.035);transition:.18s;cursor:pointer}
+.metric:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.metric-label{font-size:11px;color:var(--muted);font-weight:750}
+.metric-dot{width:9px;height:9px;border-radius:50%}
+.metric-dot.green{background:var(--green)}.metric-dot.blue{background:var(--blue)}.metric-dot.amber{background:var(--amber)}.metric-dot.red{background:var(--red)}
+.metric-number{font-size:27px;font-weight:820;letter-spacing:-.04em;margin:8px 0 2px}
+.metric-hint{font-size:10.5px;color:var(--muted)}
+.toolbar{position:sticky;top:10px;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;align-items:center;gap:5px;box-shadow:0 5px 18px rgba(28,38,58,.05);margin-bottom:15px}
+.tabs{display:flex;gap:4px}
+.tab{border:0;background:transparent;color:var(--muted);border-radius:11px;padding:10px 14px;font-size:12px;font-weight:780}
+.tab.active{background:var(--blue-2);color:var(--navy)}
+.toolbar-spacer{flex:1}
+.toolbar-note{font-size:11px;color:var(--muted);padding:0 9px}
+.view{display:none}.view.active{display:block}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:7px 0 12px}
+.section-head h2{font-size:22px;letter-spacing:-.035em;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.filters{background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px;display:grid;grid-template-columns:1.4fr .8fr .65fr auto;gap:8px;margin-bottom:12px}
+.field input,.field select{width:100%;height:39px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:12px;padding:0 11px;outline:none}
+.field input:focus,.field select:focus{border-color:#9cace5;box-shadow:0 0 0 3px rgba(49,92,207,.09)}
+.toggle{border:1px solid var(--line);background:#fff;border-radius:10px;height:39px;padding:0 12px;font-size:11px;font-weight:750;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.switch{width:30px;height:18px;border-radius:99px;background:#d8dee8;position:relative;transition:.18s}
+.switch:after{content:"";position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:.18s}
+.toggle.on{color:var(--navy);background:#f8faff}.toggle.on .switch{background:var(--navy)}.toggle.on .switch:after{left:14px}
+.insurance-list,.provider-list{display:grid;gap:11px}
+.insurance-card,.provider-card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 2px 11px rgba(28,38,58,.025);transition:.18s}
+.insurance-card:hover,.provider-card:hover{border-color:#d7dde7}
+.insurance-head{display:grid;grid-template-columns:minmax(210px,1.3fr) minmax(170px,.85fr) minmax(170px,.85fr) auto 26px;gap:15px;align-items:center;padding:16px 17px;cursor:pointer}
+.insurance-head:hover,.provider-head:hover{background:#fbfcfe}
+.payer-title{display:flex;align-items:center;gap:12px;min-width:0}
+.payer-icon{width:43px;height:43px;border-radius:13px;background:var(--blue-2);color:var(--navy);display:grid;place-items:center;font-weight:850;font-size:14px;flex:0 0 auto}
+.payer-title h3{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.payer-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.status-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:820;white-space:nowrap}
+.status-pill.approved{background:var(--green-2);color:var(--green)}
+.status-pill.pending{background:var(--blue-2);color:var(--blue)}
+.status-pill.action{background:var(--amber-2);color:var(--amber)}
+.status-pill.denied{background:var(--red-2);color:var(--red)}
+.status-pill.internal{background:#f0f2f6;color:#677183}
+.count-block label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin-bottom:5px}
+.count-block b{font-size:13px}
+.progress-wrap{min-width:150px}
+.progress-line{height:7px;border-radius:99px;background:#edf0f4;overflow:hidden;margin-top:7px}
+.progress-line span{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--green))}
+.chevron{font-size:18px;color:#7b8494;transition:.2s;text-align:center}
+.insurance-card.open .chevron,.provider-card.open .chevron{transform:rotate(180deg)}
+.insurance-body,.provider-body{display:none;border-top:1px solid var(--line);background:#fbfcfe;padding:15px 16px 17px}
+.insurance-card.open .insurance-body,.provider-card.open .provider-body{display:block}
+.group-strip{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;cursor:pointer}
+.group-strip:hover{border-color:#cbd5e2;box-shadow:0 3px 12px rgba(28,38,58,.04)}
+.group-strip-left b{font-size:12px;display:block}.group-strip-left span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px}
+.subsection{margin-top:12px}
+.subsection:first-child{margin-top:0}
+.subsection-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px}
+.subsection-title h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.subsection-title span{font-size:10px;color:var(--muted)}
+.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.record-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:11px;cursor:pointer;transition:.15s}
+.record-row:hover{border-color:#cbd5e2;box-shadow:0 4px 13px rgba(28,38,58,.045);transform:translateY(-1px)}
+.record-person{min-width:0}
+.record-person b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record-person span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more-bar{border:1px dashed #ccd4e0;background:transparent;color:var(--navy);border-radius:11px;width:100%;padding:10px;margin-top:10px;font-size:11px;font-weight:780}
+.more-bar:hover{background:#fff;border-style:solid}
+.nonapproved{display:none}.insurance-card.show-all .nonapproved,.provider-card.show-all .nonapproved{display:block}
+.provider-head{display:grid;grid-template-columns:minmax(220px,1.2fr) minmax(180px,.8fr) minmax(170px,.7fr) auto 26px;gap:15px;align-items:center;padding:16px 17px;cursor:pointer}
+.person-title{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:43px;height:43px;border-radius:13px;background:var(--green-2);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:850;flex:0 0 auto}
+.person-title h3{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.person-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px;text-align:center;color:var(--muted);font-size:12px}
+.footer{padding:20px 3px 5px;color:var(--muted);font-size:10.5px;display:flex;justify-content:space-between;gap:12px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(17,23,39,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:100;backdrop-filter:blur(4px)}
+.modal-backdrop.open{display:flex}
+.modal{width:min(720px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 25px 80px rgba(15,23,42,.3)}
+.modal-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:17px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;z-index:2}
+.modal-title h3{font-size:16px;margin:0}.modal-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--muted)}
+.modal-body{padding:17px 18px 20px}
+.detail-status{margin-bottom:13px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.detail-item{border:1px solid var(--line);background:#fbfcfe;border-radius:12px;padding:11px}
+.detail-item label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:820;margin-bottom:5px}
+.detail-item div{font-size:11.5px;font-weight:650;line-height:1.45;word-break:break-word}
+.provider-modal-section{margin-top:17px}.provider-modal-section h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.modal-record{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:7px;cursor:pointer}
+.modal-record:hover{background:#fbfcfe}.modal-record b{font-size:12px}.modal-record span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px}
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}.hero-summary{max-width:520px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .insurance-head,.provider-head{grid-template-columns:1fr auto}.insurance-head>.count-block,.insurance-head>.progress-wrap,.provider-head>.count-block,.provider-head>.progress-wrap{display:none}
+  .filters{grid-template-columns:1fr 1fr}.toggle{justify-content:center}
+}
+@media(max-width:620px){
+  .shell{padding:11px}.header{padding:14px}.brand{gap:12px}.logo{width:132px}.header-divider,.header-copy p{display:none}.header-copy h1{font-size:14px}.header-actions .btn:first-child{display:none}
+  .hero{padding:21px}.hero h2{font-size:25px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:14px}.metric-number{font-size:24px}
+  .toolbar{overflow:auto}.toolbar-note,.toolbar-spacer{display:none}.tab{white-space:nowrap}
+  .section-head{display:block}.filters{grid-template-columns:1fr}.record-grid,.detail-grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:4px}
+}
+@media print{
+  body{background:#fff}.shell{max-width:none;padding:0}.header,.metric,.insurance-card,.provider-card{box-shadow:none}.header-actions,.toolbar,.filters,.more-bar{display:none!important}.hero{background:#21235f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.view{display:none!important}#insuranceView{display:block!important}.insurance-card{break-inside:avoid}.insurance-body{display:block!important}.nonapproved{display:none!important}.footer{margin-top:15px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAf8AAACqCAYAAACjxUZOAAAACXBIWXMAAAsSAAALEgHS3X78AAATAklEQVR4nO3dP4gcaXrH8Z/u1nBwnEcLhveymVWgyEKzLDidXlhDgYOVA3EGB9NO5HBmg8ObqSZbRzsCBz5h2J7EiYIdBYaCW6MenBkL91iOxLHXY5y8GE6axPhsuHFQb0utUf+pt7re+vd+PzBoRlPV/dZ0dz31vu9Tz3vj6upKAAAgHj9ougEAAKBeBH8AACJD8AcAIDIEfwAAIkPwBwAgMgR/AAAiQ/AHACAyBH8AACJD8AcAIDIEfwAAIkPwBwAgMgR/AAAiQ/AHACAyBH8AACLzQdMNaNrt8YtdSTebbkcNpi8Hd6ZNNwIA0Lzog7+kY0l7TTeiBkeS0qYbAQBoHsP+AABEhuAPAEBkCP4AAESG4A8AQGQI/gAARIbgDwBAZAj+AABEhuAPAEBkCP4AAESG4A8AQGQI/gAARIbgDwBAZAj+AABEhlX9AAC6PX4xkPTMY5dPXw7ujMO0BqHR8wcAIDIEfwAAIkPwBwAgMgR/AAAiQ/AHACAyZPsjKsYkA0m77mvHfW0v2fxc0mtJY0lTSWNrs2mgdg0lDUM89hJjuWOzNpuEepIGjsuLtdlg3TY1HMNE+Wvx2n0/sTZ7HfD5amdMsivpuOl2LDGxNjs0JtmRNPLc99ja7LT6Ji1mTHJP0qHPPsve4wR/9J77wMy+tjx2vev+3Zt7rHPlJ4jTii8Eduafpwbzx3Sh/JhGAS5udlTvcYWwo7DH8N5ju9dk7L5O67gYcLft3Zj/vxK3/y1zUy1/H1ibTY1JppL2PXbbkVRb8Fd+AbWss7LI0bJfMOyPXjImuWlMkroP87fKP9A+gX+Zu5K+lvRrY5KR69F03bakh8qP6diY5GbTDYK2lb9nv5H0qkfvtbZLPbffdiNDwRmTHMov8F9qxWgLwR+94z6MU+UBzefD4mtf0r+6E3NfAuaBpKmbHkF7zN5rY16bcNzI19Le8hJp9S15lzu/+D5PumrEaOmwfyxvsK2//+oD/fCHTTcDFXA9o5HeDtfXZV/SPWOSYZ3zfwFtSXpmTHJkbZY23Ri8Y0/5a3Mi6bBvuQEtcax8Xr3oSOG2++yPwjXJqz2SdGFttjLHYtWcfxXzPK139d//c37jJz9uuhnYkBsS+7rBJmxJ+taY5JG1mVdCTos9NCbZsTYbNt0QvKeuC86plveEpwGftzHWZq/d+eQbj91S+ScLFuJ6/b7nlLXbk/CHzjMmGckvSSekg9mHtSe9sn1jktc9uqDpk+AXnC8Hd6aqYVi7bazNRsYkqYpPG24bkxyu622X5NvrPytyQcicPzrLJfVN1J7AP7OvejOAQzuoK6kJpRy4C2BUa+i5fVp17k+oXr9E8EdHuQ/FWPXP7xe117MT8rG7DxrttN+z91vjrM3Gks48dtmSf6Bex7fXf1K0bgfBH101UnsD/8y+mzvsgy0FmtNEZfaNSdpaSKervHvdVfX+3cX2Q49dLuUxRcOcPzrHneA+3/BhLpQPzU+0OHFpVgVwoM1uF0yNSaouCCT53440MzumMjUP9oxJBq5HFErZ42qLWcEkHzuqrpDQgTHJpEzmuZvjLhxsrM1urN+qtBPVl1C49HmszSbuzoqiU4uz3n+6ebO8H+PY5zxD8EenuGp9Bxs8xJny+1/Ha7Z783t32+tQ5XILZj3mQYl9l9r0Fjw3h38s/4uAVBUfy7we3Fo4LXsMrsc4UP5e2+Ti9tiYJFgp6pqMAl9k+kjlVx300JjkeJOEX9fr9znfrCzoswjD/ugMd3Icldz9QtKn1mbePVdrs7G73e1j5fX+fe21rTqb6xkO5H88rTuWvrA2e21tdmptdk/SR/Kbb57HFE2F3EWUT2CtYu4/9dze++4igj+6pExPVcqHEHc37UlYm02szXYlPfLY7VLSFyEXzynLtWmg/MLIx7DyxuAd1mZTtyDLXyh/D/nac6NkqMax/F6H0nP/JXr9F2WmeaIf9v/tP/zT3/zoz5JfBX6aodp3O1qnuN5mmb/hSdVFatwKYBOtLwJyJmnY5uHXuYIm33rs5r2yGMpx95tPlE9D+V74Hqtft5w2pkThn03m/n2TNoclnoPg/9tv//FX//G3Px+HfA63MhY2UyaLufLAP+NOyrtann/wRaCCH5WzNjt1qxUWvXti21X+mwZsFhyXdDaQ/wVAHWVno+E+84cq/jnxnvt3r7NPvsdZ2RFNhv3Rem4YzDcT+jx0WVpXVe36nPm5pI+7EvjnjDy3Z96/Rm6KZlhi1zL7YDmfEa8yc/+p5/alR+AI/uiCtMQ+w4rbUOR5jqzNdts4v1/A2HN7gn/NXMlWn3wTKZ/73wnQnCiVKPxzWPTv73r9Pp2cwgV9FiH4owt8E5eO6grA7nmOlN9JkNbxnCF09IIlRqn8EwBJ/KvW0GPbLRXvvBTdTsrfAxvl3RD80WouY9lnntP7ftdNWZsVqRsAbMzNH/u+vwn+FXK5Liceu+yv6/2X6PVvVEdAIvij/XxPXKOerKYHLOMb/PeqXnAGOpTfCEy64e/nXaiCDg7BH23nHfxDNKLvmBfuDndx+9RzN3I0KlRiBGZp799V2/Tp9adVdHAI/mgt92HxGfK/YO66NN/gwOhKs3zv3x+EaETkjuVXICv1/P9Fzqu6dZPgjzbzDUgUNCnPd4SFi6xmjT233wnQhqi53nfqsct7vX/X6/dZOKyy4lrRF/lBq/kG/3GIRvRdiXKiUqDgb0xyFeJx53zah+RMa7OpMcmlio+M7QRsTrRc4Z+hig/bp3r3boHU4+lKF/RZhOCPNvMN/vRGy/FNHjonqbIVJioedLo25//MmCTUY1d9AZhKelZw231jktRdvA3l1+sferZrJYb90WZeGcqUm/Xn1nD3XT52VH1LUMLUY9syC2KhAHch4ZOAmV77t4hHVZ/f6PmjL8qsfBY1Y5KRyi2WNKq2JShp2nQD8Mahil9E77tRjaK9/kuVq3K6EsEffRHVkL8rClLWrvKTlc+Q48wJQ/7Au9ww/iMtX+jrOp+L7o0L+ixC8Ae6qegcY5WC9ECAnkiVz8tXOcVyEapsOHP+6AsqmIWXklcBLFay9PI6acWP9wbBH31RdI1tlHPWwWWK+44L3pZxvXSfwj+rnFVV0GcRgj/abNp0AyBJOheLw7RR127fi0VVhXjSih5nIeb80WZTn42NSQZ9KODSMueSBjUm+R0Ffvxp4Mev047HtuehGoF3WZudGpOcya9e/3VPQ5/LCP5os7Gkhx7b74oqf1V6KmlYZ3Z/qOSmvnGr9PncrdG1OzS+ULg7eOq4MyjVZkm5lZXxXYbgjzbz/ZAOVH3CTYwuJB1am7FWQnsNPLfv2q2wky6P4lmbjY1JTlSujkblBX0WYc4freV6nD7JM5+zbvnGTiTtEvhbj4WY2i8tsU9tt9PS8++B/x3/i373X79Zuc3v/tMOzM/+LQ3clGmA7NRTFS+cIeX32dL7L2/QdANQCMG/5VzhnyP5TV2mdU2zdSH4H3V9HvDl4E6qgFdz5mc/H2t9cslegW02dabqS7+O5Bf8D0Xw38S28r9h2nA7sIRbEMankMyltRnBvxljeQT/Om+n7ULwR8SszSbGJBcqnty0bUwyDHl/7HXGJDfrLnlrbXajyHZuGmQiv+Swh8YkIwr6tFbquT1TOHgPc/7ogpHn9mnNc//HxiTTDevtB+EuSspkDo8qbgoqUGIZWIngjwUI/ugC36GwbdU0bG1MsqM8o3db+RrkY/d/reGS9848d9szJqGwT4u4C1rfz8IlyZtYhOCP1nO91xPP3Q5cLym00bWf9yT92pjkuGV3Hgzlv+xx244hdqfyXzRmFKAd6AGCP7oilX/w+saYJFgJVGOSkZYnUR5ImhqTBC/WUYSbv2/tCApWW/NeW4XkVyxE8EcnlAxekjQOMQLgTsbrCnhsSfq6LfkAJRcdOQh5AYXVjEluGpOcqlyxmBOSNrEMwR9dciz/4LWlfAQgraIB7mQ8lt/JeJYP0IYh9GGJfeg9NsBdME4kfV5i90vVUCIW3UXwR2e4uf9hyd0fGpNMNumBuxGEqcoNv57UfTvgIq5k6lPP3fZqyp+AJGOSXTey9Ez+mf0ztRWLQTdxnz86xdXM9q2aNXNXeQ/8TNJxkSxol7k/dF9lT8Rt64UNlV/E+CSPHRuTnBJQwnAXpQPllfvubvhwZ3UWi0E3EfzROdZmqZuHLjMcKrlqh8YkUn4L3HjBNrvuq2zAn3fYpqBpbfbaTYN87bHblvLkv6AXMW5KpU4Ta7Mqj2nX8xiqrrp5Kf/Sv4gQwR9dNVQetDftJYUue3xSZ7XBoqzNjt1Qvs/f78BV/gtZKjZ0CerQttTcMVxKGrTpQhPtxZw/Osmd4AaSzhtuyirn1mbDphuxApX/+mMW+Knhj0II/uisll8APFXLV8hzyX++xZPutqV2Ad4g8MMbwR+dNncB4JvBHtIja7N7HRl+PZR/8aS6107AcueSdgj88EXwR+dZm722Nrsn6ajhplxK+tOKE8iCKrnwz5a4978NjqzNdjtykYmWIfijN1wFu4/VzDTAifIeWOcWUXEJib4L/+y3oWphpM4kfeTe70ApBH/0irXZxNpsV9IX8h/OLuNM0qfWZsOO98DKjFbQ+6/X7L02oGwvNkXwRy+5Iic7yqcCfEsCr3OpvKf/sTsRjyt+/Nq5OeNHnruR/BfehfLX5aO+vNfQDtznj95yPfFUeYLaPeXFT+7Jf1lUKT8JjyWddnFov6BUef0En79P6ir/TUM0KEJnyqsvjiWN+bsiFII/ouAC9qmU105XXr1vZ+7ruvHcv9MaTsIjLa40WBtX+W/2d/GxarpjpIaPa40iUzUjBT6GlvToRwp3nBNJn3pu3we+x12bG1dXVwt/YUyy+Bf1OyKxZTVXTrQNldHOrM0GTTcCALAac/4AAESG4A8AQGSY86+BWxZ2J+BTUG0NAFDYquAfPEnh9/8uPb7xkx+vW1Xs4e3xizJrtxd19HJwJw34+FKeQR3yGAAAKGxp8K8j+/T2+EWXi6IAANBJzPkDABAZgj8AAJEh+AMAEBmCPwAAkSH4AwAQGYI/AACRIfgDABAZgj8AAJEh+AMAEBmCPwAAkSH4AwAQGYI/AACRIfgDABAZgj8AAJEh+AMAEBmCPwAAkSH4AwAQGYI/AACRIfgDABAZgj8AAJEh+AMAEJkPmm5AC+zcHr8YhHyC3/ujP/zp//3zv4d8CiAIY5K/mn1vbfbXJfb/TNIn7sdX1maPfZ6zpCfWZt+X2dGY5IGkD92Pj63NXm3SkE3/fu4x5v+GVXhubfbdiuer/TVH/Qj+0r77CuZHf/4nFwR/dNRXc9+XCV6fzD3Gd5KKBIKv1m+y0nNJ3sHfmORD99yz4P9Kxdq7yqZ/P+ndv2EVvlT+WizTxGuOmjHsDwC5+V7/7Gegl+j5A2izPy6xz/OSz3U92H9iTPLZqiHymjzR+mP65dz3X67ZvtSUCPqF4A+gteoKvG6e+pb78Ymk++77+1o9RB6cy19YGbCNSeZ/XDmnD0gM+wOA9DbYS+/OiT9wuQBArxD8AUTNmOSW3g75f+d62k/mNmHuH71D8AcQu/le/2NJcrenzW7zI/ijdwj+AGI3C+7fW5vN9/hn399yOQFAbxD8AUTLmOS+3ib6Xb8fff5nev/oFbL9a/CDn/7B1Npsp+l2AHjP/JD/fK9f1mbPjUmeKy9ac9+Y5FbZyoFA2xD8ARRiTHLVwHP+cv1WbzzxKSXrEv1mwX9ZSeDHkn7hvr+v8lX6OqmJ1xz1IPgDaDOfuXbfe9vnh/KfLNnmid4G/weKLPijvwj+AIoqUzjmlt7OqYd+Tt9FeJYl+r1hbfbKmOSx2/aWMcn9Zdv2VBOvOWpA8AdQiLWZd6ldt0Jc6UVpyjxnEddX71uz+RO9vVB4oOWjBL3TxGuOehD8AcRoPtHvlscywp+R+Ic+IPgDiIpL9JvPJfC9je+B8hLAQGcR/AHEZr6Xv3bRHOdD5bf8SQR/9ADBH0A03CI980P+f1l0BTxjkt8ovwj40Jjkgc9thUDbUOEPQEzu622i3/eeS9/O3+Z3f+lWQAcQ/AHEZH5+37fnPp/l/5nLHQA6ieAPIApucZ5P5v7LK/gvWOq36B0CQOsw5w+gtTzL+84sK/P7ztK91ma+RYGkPPjPHue+McmXRR+n5LE8tzYjuRCVI/gDaLMyS+m+N4/vEv2KlPNdydrsiTHJ98or2M2SB4uOILAsMFqDYX8AMZgP/L6Jftex1C8678bVVXOLNt0evxhL2musAfU5ezm4M2i6EQAASPT8AQCIDsEfAIDIEPwBAIgMwR8AgMgQ/AEAiAzBHwCAyBD8AQCIDMEfAIDIEPwBAIhM07X9DyXdbLgNdXjddAMAAJhptLwvAACoH8P+AABEhuAPAEBkCP4AAESG4A8AQGQI/gAARIbgDwBAZAj+AABEhuAPAEBkCP4AAESG4A8AQGQI/gAAROb/AXcz++gHb0yRAAAAAElFTkSuQmCC" alt="Credify Health">
+      <div class="header-divider"></div>
+      <div class="header-copy">
+        <h1>Podiatry Company Enrollment Report</h1>
+        <p>Commercial payer approvals and provider participation</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="window.print()">Print / PDF</button>
+      <button class="btn primary" id="expandAllBtn">Expand all</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Commercial enrollment report</div>
+      <h2>Approved enrollments, organized by insurance and provider.</h2>
+      <p>Open any insurance, provider, or enrollment row to see the full record. Approved items are shown first; pending and denied records remain available without cluttering the main view.</p>
+    </div>
+    <div class="hero-summary">
+      <div class="hero-summary-title">Current approval summary</div>
+      <div class="hero-summary-row"><span>Approved group plans</span><b id="heroGroupApproved">0</b></div>
+      <div class="hero-summary-row"><span>Approved provider records</span><b id="heroProviderApproved">0</b></div>
+      <div class="hero-summary-row"><span>Providers with an approval</span><b id="heroProvidersWithApproval">0</b></div>
+    </div>
+  </section>
+
+  <section class="metrics" id="metrics"></section>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" data-view="insuranceView">By Insurance</button>
+      <button class="tab" data-view="providerView">By Provider</button>
+    </div>
+    <div class="toolbar-spacer"></div>
+    <div class="toolbar-note" id="asOf"></div>
+  </div>
+
+  <main>
+    <section class="view active" id="insuranceView">
+      <div class="section-head">
+        <div><h2>Insurance approvals</h2><p>Each payer and state is separated into its own expandable section.</p></div>
+      </div>
+      <div class="filters">
+        <div class="field"><input id="insuranceSearch" type="search" placeholder="Search insurance or provider"></div>
+        <div class="field"><select id="insuranceSelect"><option value="">All insurance plans</option></select></div>
+        <div class="field"><select id="stateSelect"><option value="">All states</option></select></div>
+        <button class="toggle on" id="approvedFirstToggle"><span class="switch"></span>Approved first</button>
+      </div>
+      <div class="insurance-list" id="insuranceList"></div>
+    </section>
+
+    <section class="view" id="providerView">
+      <div class="section-head">
+        <div><h2>Provider approvals</h2><p>Select a provider or open a card to see every payer record.</p></div>
+      </div>
+      <div class="filters">
+        <div class="field"><input id="providerSearch" type="search" placeholder="Search provider or insurance"></div>
+        <div class="field"><select id="providerSelect"><option value="">All providers</option></select></div>
+        <div class="field"><select id="providerStateSelect"><option value="">All states</option></select></div>
+        <button class="toggle on" id="providerApprovedFirstToggle"><span class="switch"></span>Approved first</button>
+      </div>
+      <div class="provider-list" id="providerList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Prepared by Credify Health for Podiatry Company LLC</span>
+    <span id="footerDate"></span>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-head">
+      <div class="modal-title"><h3 id="modalHeading"></h3><p id="modalSubheading"></p></div>
+      <button class="close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA={"meta":{"company":"Podiatry Company LLC","preparedBy":"Credify Health","asOf":"July 28, 2026","plans":10,"providers":21,"approved":24,"pendingPayer":14,"clientAction":7,"pendingGroup":3,"denied":3,"internal":1,"records":52},"payers":[{"Payer":"BCBS","State":"NY","Group Status":"Approved","Approved Providers":"Andrew Wilantewicz, Charles Lee, Christopher Minacapilli, David Bartol, John Moriarty, Joshua Prero, Kelvin Ogelle, Marva Butters, Payel Ghosh","Pending with Payer":"Robert Losier","Client Action Needed":"William Lopez","Other / Denied":"—","Provider Progress":0.8181818181818182,"Next Step":"Collect missing client items"},{"Payer":"BCBS","State":"FL","Group Status":"Approved","Approved Providers":"Hugo Fernandez, Robert Losier, Tommy Kennedy","Pending with Payer":"—","Client Action Needed":"—","Other / Denied":"—","Provider Progress":1.0,"Next Step":"Complete"},{"Payer":"BCBS","State":"MA","Group Status":"Approved","Approved Providers":"Hemchandra Tiwari","Pending with Payer":"Belina Jeyaraj, Michael Moharan","Client Action Needed":"—","Other / Denied":"—","Provider Progress":0.3333333333333333,"Next Step":"Payer follow-up"},{"Payer":"BCBS","State":"MN","Group Status":"Pending Payer","Approved Providers":"—","Pending with Payer":"—","Client Action Needed":"—","Other / Denied":"Internal Review: Carly Kriedberg","Provider Progress":0.0,"Next Step":"Finish internal review and submit"},{"Payer":"Capital BCBS","State":"PA","Group Status":"Pending Group","Approved Providers":"—","Pending with Payer":"—","Client Action Needed":"John Weber","Other / Denied":"Pending Group: Meeta Pancholi, Nishu Desai","Provider Progress":0.0,"Next Step":"Collect missing client items"},{"Payer":"Excellus","State":"NY","Group Status":"Pending Payer","Approved Providers":"—","Pending with Payer":"Christopher Minacapilli, John Weber, Kelvin Ogelle, Robert Losier, Zhi Huang","Client Action Needed":"William Lopez","Other / Denied":"—","Provider Progress":0.0,"Next Step":"Collect missing client items"},{"Payer":"Highmark","State":"PA","Group Status":"Approved","Approved Providers":"John Weber, Meeta Pancholi, Nishu Desai","Pending with Payer":"—","Client Action Needed":"—","Other / Denied":"—","Provider Progress":1.0,"Next Step":"Complete"},{"Payer":"Highmark WNY/NENY","State":"NY","Group Status":"Approved","Approved Providers":"John Moriarty, Payel Ghosh","Pending with Payer":"Christopher Minacapilli, Robert Losier","Client Action Needed":"William Lopez, Zhi Huang","Other / Denied":"—","Provider Progress":0.3333333333333333,"Next Step":"Collect missing client items"},{"Payer":"Independent Health","State":"NY","Group Status":"Denied","Approved Providers":"—","Pending with Payer":"—","Client Action Needed":"William Lopez","Other / Denied":"Denied: John Moriarty, Robert Losier","Provider Progress":0.0,"Next Step":"Collect missing client items"},{"Payer":"Univera","State":"NY","Group Status":"Pending Payer","Approved Providers":"John Moriarty","Pending with Payer":"Robert Losier","Client Action Needed":"William Lopez","Other / Denied":"—","Provider Progress":0.3333333333333333,"Next Step":"Collect missing client items"}],"providers":[{"Provider":"Andrew Wilantewicz","Approved Payers":"BCBS (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Belina Jeyaraj","Approved Payers":"—","Pending with Payer":"BCBS (MA)","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.0},{"Provider":"Carly Kriedberg","Approved Payers":"—","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"Internal Review: BCBS (MN)","Denied":"—","Approval Progress":0.0},{"Provider":"Charles Lee","Approved Payers":"BCBS (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Christopher Minacapilli","Approved Payers":"BCBS (NY)","Pending with Payer":"Excellus (NY), Highmark WNY/NENY (NY)","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.3333333333333333},{"Provider":"David Bartol","Approved Payers":"BCBS (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Hemchandra Tiwari","Approved Payers":"BCBS (MA)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Hugo Fernandez","Approved Payers":"BCBS (FL)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"John Moriarty","Approved Payers":"BCBS (NY), Highmark WNY/NENY (NY), Univera (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"Independent Health (NY)","Approval Progress":0.75},{"Provider":"John Weber","Approved Payers":"Highmark (PA)","Pending with Payer":"Excellus (NY)","Client Action Needed":"Capital BCBS (PA)","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.3333333333333333},{"Provider":"Joshua Prero","Approved Payers":"BCBS (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Kelvin Ogelle","Approved Payers":"BCBS (NY)","Pending with Payer":"Excellus (NY)","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.5},{"Provider":"Marva Butters","Approved Payers":"BCBS (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Meeta Pancholi","Approved Payers":"Highmark (PA)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"Pending Group: Capital BCBS (PA)","Denied":"—","Approval Progress":0.5},{"Provider":"Michael Moharan","Approved Payers":"—","Pending with Payer":"BCBS (MA)","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.0},{"Provider":"Nishu Desai","Approved Payers":"Highmark (PA)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"Pending Group: Capital BCBS (PA)","Denied":"—","Approval Progress":0.5},{"Provider":"Payel Ghosh","Approved Payers":"BCBS (NY), Highmark WNY/NENY (NY)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"Robert Losier","Approved Payers":"BCBS (FL)","Pending with Payer":"BCBS (NY), Excellus (NY), Highmark WNY/NENY (NY), Univera (NY)","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"Independent Health (NY)","Approval Progress":0.16666666666666666},{"Provider":"Tommy Kennedy","Approved Payers":"BCBS (FL)","Pending with Payer":"—","Client Action Needed":"—","Pending Group / Internal":"—","Denied":"—","Approval Progress":1.0},{"Provider":"William Lopez","Approved Payers":"—","Pending with Payer":"—","Client Action Needed":"BCBS (NY), Excellus (NY), Highmark WNY/NENY (NY), Independent Health (NY), Univera (NY)","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.0},{"Provider":"Zhi Huang","Approved Payers":"—","Pending with Payer":"Excellus (NY)","Client Action Needed":"Highmark WNY/NENY (NY)","Pending Group / Internal":"—","Denied":"—","Approval Progress":0.0}],"details":[{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"BCBS","State":"FL","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Drivers License","Provider Number":"O1X3N","Effective Date":"May 22, 2026","Enrollment ID":"ENROLL-94037","Task ID":"86ah3t3my"},{"Entity":"Hugo Fernandez","Type":"Provider","Payer":"BCBS","State":"FL","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"2U24D","Effective Date":"May 22, 2026","Enrollment ID":"ENROLL-94039","Task ID":"86ah3t4dm"},{"Entity":"Robert Losier","Type":"Provider","Payer":"BCBS","State":"FL","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"COI, Drivers License","Provider Number":"AJ45G","Effective Date":"May 22, 2026","Enrollment ID":"ENROLL-94040","Task ID":"86ah3t4m9"},{"Entity":"Tommy Kennedy","Type":"Provider","Payer":"BCBS","State":"FL","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"VCSWG","Effective Date":"May 22, 2026","Enrollment ID":"ENROLL-94038","Task ID":"86ah3t4ba"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"BCBS","State":"MA","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"1457931610  Payspan registration code  AFYH4699  Payspan PIN:  0000Y77451","Effective Date":"Jun 3, 2026","Enrollment ID":"ENROLL-81938","Task ID":"86afyh1dz"},{"Entity":"Belina Jeyaraj","Type":"Provider","Payer":"BCBS","State":"MA","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"CAQH - Login, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81939","Task ID":"86afyh29c"},{"Entity":"Hemchandra Tiwari","Type":"Provider","Payer":"BCBS","State":"MA","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, Application","Provider Number":"1922844786","Effective Date":"Jun 16, 2026","Enrollment ID":"ENROLL-81940","Task ID":"86afyh2p0"},{"Entity":"Michael Moharan","Type":"Provider","Payer":"BCBS","State":"MA","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, Application, Board certificate","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81941","Task ID":"86afyh2qa"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"BCBS","State":"MN","Status":"Pending Payer","Missing Category":"Logins Missing","Missing Details":"Medicaid - Login","Missing Status":"Requested","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81928","Task ID":"86afygt0d"},{"Entity":"Carly Kriedberg","Type":"Provider","Payer":"BCBS","State":"MN","Status":"Internal Review","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"DEA Certificate, CAQH - Login, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81929","Task ID":"86afygueg"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Availity, Application","Provider Number":"—","Effective Date":"May 6, 2026","Enrollment ID":"ENROLL-81461","Task ID":"86afrdhf5"},{"Entity":"Andrew Wilantewicz","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, COI","Provider Number":"—","Effective Date":"May 6, 2026","Enrollment ID":"ENROLL-81472","Task ID":"86afrfanj"},{"Entity":"Charles Lee","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81942","Task ID":"86afyh6a1"},{"Entity":"Christopher Minacapilli","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"—","Effective Date":"May 15, 2026","Enrollment ID":"ENROLL-81558","Task ID":"86afrenkn"},{"Entity":"David Bartol","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"COI","Provider Number":"—","Effective Date":"May 15, 2026","Enrollment ID":"ENROLL-81466","Task ID":"86afrebv3"},{"Entity":"John Moriarty","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login","Provider Number":"—","Effective Date":"May 6, 2026","Enrollment ID":"ENROLL-81469","Task ID":"86afretp2"},{"Entity":"Joshua Prero","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, COI","Provider Number":"—","Effective Date":"May 15, 2026","Enrollment ID":"ENROLL-81471","Task ID":"86afrfam7"},{"Entity":"Kelvin Ogelle","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login","Provider Number":"1102828835","Effective Date":"Jun 25, 2026","Enrollment ID":"ENROLL-81470","Task ID":"86afrf8m1"},{"Entity":"Marva Butters","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"CAQH - Login, COI","Provider Number":"1101641134","Effective Date":"Jun 22, 2026","Enrollment ID":"ENROLL-81467","Task ID":"86afredwg"},{"Entity":"Payel Ghosh","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login","Provider Number":"—","Effective Date":"May 15, 2026","Enrollment ID":"ENROLL-81468","Task ID":"86afrefr2"},{"Entity":"Robert Losier","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-99713","Task ID":"86ahzmbc7"},{"Entity":"William Lopez","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Requested","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81557","Task ID":"86afremhz"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"Capital BCBS","State":"PA","Status":"Pending Group","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81930","Task ID":"86afygvn6"},{"Entity":"John Weber","Type":"Provider","Payer":"Capital BCBS","State":"PA","Status":"Client Action Needed","Missing Category":"Docs Missing","Missing Details":"Resume, Collab Agreement, Hospital Affiliation","Missing Status":"Partial Received","Received Info":"DEA Certificate, CAQH - Login, COI, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81932","Task ID":"86afygwt9"},{"Entity":"Meeta Pancholi","Type":"Provider","Payer":"Capital BCBS","State":"PA","Status":"Pending Group","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"CAQH - Login, Resume, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81931","Task ID":"86afygwft"},{"Entity":"Nishu Desai","Type":"Provider","Payer":"Capital BCBS","State":"PA","Status":"Pending Group","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"COI","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81933","Task ID":"86afygxkc"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"Excellus","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81462","Task ID":"86afrdhjr"},{"Entity":"Christopher Minacapilli","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81479","Task ID":"86afrg9ap"},{"Entity":"John Weber","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81481","Task ID":"86afrgbt1"},{"Entity":"Kelvin Ogelle","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, COI, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81480","Task ID":"86afrgajk"},{"Entity":"Robert Losier","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81478","Task ID":"86afrg8rp"},{"Entity":"William Lopez","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Partial Received","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81477","Task ID":"86afrg8a4"},{"Entity":"Zhi Huang","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81476","Task ID":"86afrg7em"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"Highmark","State":"PA","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":"Mar 16, 2026","Enrollment ID":"ENROLL-81934","Task ID":"86afygy4r"},{"Entity":"John Weber","Type":"Provider","Payer":"Highmark","State":"PA","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81937","Task ID":"86afygzda"},{"Entity":"Meeta Pancholi","Type":"Provider","Payer":"Highmark","State":"PA","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login","Provider Number":"—","Effective Date":"Mar 13, 2026","Enrollment ID":"ENROLL-81936","Task ID":"86afygywe"},{"Entity":"Nishu Desai","Type":"Provider","Payer":"Highmark","State":"PA","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81935","Task ID":"86afygydj"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"Highmark WNY/NENY","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":"Mar 30, 2026","Enrollment ID":"ENROLL-81464","Task ID":"86afrdhkx"},{"Entity":"Christopher Minacapilli","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81605","Task ID":"86afvfvqp"},{"Entity":"John Moriarty","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"—","Effective Date":"Mar 30, 2026","Enrollment ID":"ENROLL-81606","Task ID":"86afvfvr8"},{"Entity":"Payel Ghosh","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"CAQH - Login, COI","Provider Number":"—","Effective Date":"Mar 30, 2026","Enrollment ID":"ENROLL-81465","Task ID":"86afrdhmh"},{"Entity":"Robert Losier","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81604","Task ID":"86afvfvqe"},{"Entity":"William Lopez","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Partial Received","Received Info":"COI","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81603","Task ID":"86afvfvq3"},{"Entity":"Zhi Huang","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Client Action Needed","Missing Category":"Docs Missing","Missing Details":"Application","Missing Status":"Requested","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81602","Task ID":"86afvfvpn"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"Independent Health","State":"NY","Status":"Denied","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81463","Task ID":"86afrdhkb"},{"Entity":"John Moriarty","Type":"Provider","Payer":"Independent Health","State":"NY","Status":"Denied","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81475","Task ID":"86afrfwnm"},{"Entity":"Robert Losier","Type":"Provider","Payer":"Independent Health","State":"NY","Status":"Denied","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81474","Task ID":"86afrfw34"},{"Entity":"William Lopez","Type":"Provider","Payer":"Independent Health","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH Attestation, CAQH - Login","Missing Status":"Partial Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81473","Task ID":"86afrfv83"},{"Entity":"Podiatry Company LLC","Type":"Group","Payer":"Univera","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"—","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-82087","Task ID":"86ag1uh53"},{"Entity":"John Moriarty","Type":"Provider","Payer":"Univera","State":"NY","Status":"Approved","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":"Apr 1, 2026","Enrollment ID":"ENROLL-82090","Task ID":"86ag1uk17"},{"Entity":"Robert Losier","Type":"Provider","Payer":"Univera","State":"NY","Status":"Pending Payer","Missing Category":"—","Missing Details":"—","Missing Status":"Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-82089","Task ID":"86ag1ujrx"},{"Entity":"William Lopez","Type":"Provider","Payer":"Univera","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Partial Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-82088","Task ID":"86ag1uhva"}],"actions":[{"Entity":"William Lopez","Type":"Provider","Payer":"BCBS","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Requested","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81557","Task ID":"86afremhz"},{"Entity":"John Weber","Type":"Provider","Payer":"Capital BCBS","State":"PA","Status":"Client Action Needed","Missing Category":"Docs Missing","Missing Details":"Resume, Collab Agreement, Hospital Affiliation","Missing Status":"Partial Received","Received Info":"DEA Certificate, CAQH - Login, COI, Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81932","Task ID":"86afygwt9"},{"Entity":"William Lopez","Type":"Provider","Payer":"Excellus","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Partial Received","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81477","Task ID":"86afrg8a4"},{"Entity":"William Lopez","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Partial Received","Received Info":"COI","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81603","Task ID":"86afvfvq3"},{"Entity":"Zhi Huang","Type":"Provider","Payer":"Highmark WNY/NENY","State":"NY","Status":"Client Action Needed","Missing Category":"Docs Missing","Missing Details":"Application","Missing Status":"Requested","Received Info":"—","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81602","Task ID":"86afvfvpn"},{"Entity":"William Lopez","Type":"Provider","Payer":"Independent Health","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH Attestation, CAQH - Login","Missing Status":"Partial Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-81473","Task ID":"86afrfv83"},{"Entity":"William Lopez","Type":"Provider","Payer":"Univera","State":"NY","Status":"Client Action Needed","Missing Category":"Logins Missing","Missing Details":"CAQH - Login","Missing Status":"Partial Received","Received Info":"Application","Provider Number":"—","Effective Date":null,"Enrollment ID":"ENROLL-82088","Task ID":"86ag1uhva"}]};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clean=v=>(v===null||v===undefined||String(v).trim()===''||v==='—')?'—':String(v);
+const esc=v=>clean(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+const initials=n=>String(n).split(/\s+/).filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+const statusOrder={'Approved':0,'Pending Payer':1,'Client Action Needed':2,'Pending Group':3,'Internal Review':4,'Denied':5};
+const friendly=s=>({'Approved':'Approved','Pending Payer':'With payer','Client Action Needed':'Needs client item','Pending Group':'Group in progress','Internal Review':'Internal review','Denied':'Denied'}[s]||s);
+const statusClass=s=>({'Approved':'approved','Pending Payer':'pending','Client Action Needed':'action','Pending Group':'internal','Internal Review':'internal','Denied':'denied'}[s]||'internal');
+const details=DATA.details.map((x,i)=>({...x,_id:i}));
+const payerKey=x=>`${x.Payer}|||${x.State}`;
+const providerRows=details.filter(x=>x.Type==='Provider');
+const groupRows=details.filter(x=>x.Type==='Group');
+const unique=arr=>[...new Set(arr)].sort((a,b)=>String(a).localeCompare(String(b)));
+const groupBy=(arr,keyFn)=>arr.reduce((m,x)=>{const k=keyFn(x);(m[k]??=[]).push(x);return m;},{});
+const payerGroups=groupBy(details,payerKey);
+const providerGroups=groupBy(providerRows,x=>x.Entity);
+let insuranceApprovedFirst=true,providerApprovedFirst=true,allExpanded=false;
+
+function countStatus(rows,status){return rows.filter(x=>x.Status===status).length}
+function approvedCount(rows,type){return rows.filter(x=>x.Status==='Approved'&&(!type||x.Type===type)).length}
+function allPlanKeys(){return Object.keys(payerGroups)}
+function planLabel(k){const [p,s]=k.split('|||');return `${p} (${s})`}
+function planInitials(p){return p.split(/\s+/).map(x=>x[0]).join('').slice(0,3).toUpperCase()}
+function findGroup(rows){return rows.find(x=>x.Type==='Group')}
+function providerTotal(rows){return rows.filter(x=>x.Type==='Provider').length}
+function providerApproved(rows){return approvedCount(rows,'Provider')}
+function sortRows(rows,approvedFirst=true){return [...rows].sort((a,b)=>{
+  if(approvedFirst){const d=(statusOrder[a.Status]??9)-(statusOrder[b.Status]??9);if(d)return d}
+  return a.Entity.localeCompare(b.Entity)
+})}
+function statusPill(status){return `<span class="status-pill ${statusClass(status)}">${friendly(status)}</span>`}
+function effectiveText(x){return x.Status==='Approved'?`Effective ${esc(x['Effective Date'])}`:`${esc(x['Enrollment ID'])}`}
+
+function renderHero(){
+  const groupApproved=approvedCount(groupRows),providerApprovedN=approvedCount(providerRows),providersWithApproval=unique(providerRows.filter(x=>x.Status==='Approved').map(x=>x.Entity)).length;
+  $('#heroGroupApproved').textContent=groupApproved;
+  $('#heroProviderApproved').textContent=providerApprovedN;
+  $('#heroProvidersWithApproval').textContent=providersWithApproval;
+  $('#asOf').textContent=`Updated ${DATA.meta.asOf}`;
+  $('#footerDate').textContent=`Updated ${DATA.meta.asOf}`;
+  const cards=[
+    ['Approved provider records',providerApprovedN,'Across all insurance plans','green','providerView'],
+    ['Approved group plans',groupApproved,'Group-level payer approvals','green','insuranceView'],
+    ['With payer',countStatus(details,'Pending Payer'),'Submitted and under review','blue','insuranceView'],
+    ['Needs client item',countStatus(details,'Client Action Needed'),'Missing documents or access','amber','insuranceView']
+  ];
+  $('#metrics').innerHTML=cards.map(c=>`<article class="metric" data-metric-view="${c[4]}"><div class="metric-top"><span class="metric-label">${c[0]}</span><span class="metric-dot ${c[3]}"></span></div><div class="metric-number">${c[1]}</div><div class="metric-hint">${c[2]}</div></article>`).join('');
+  $$('[data-metric-view]').forEach(x=>x.addEventListener('click',()=>setView(x.dataset.metricView)));
+}
+function fillSelect(sel,values,labelFn=v=>v){
+  const el=$(sel);el.insertAdjacentHTML('beforeend',values.map(v=>`<option value="${esc(v)}">${esc(labelFn(v))}</option>`).join(''));
+}
+function initSelects(){
+  fillSelect('#insuranceSelect',allPlanKeys().sort((a,b)=>planLabel(a).localeCompare(planLabel(b))),planLabel);
+  fillSelect('#stateSelect',unique(details.map(x=>x.State)));
+  fillSelect('#providerSelect',unique(providerRows.map(x=>x.Entity)));
+  fillSelect('#providerStateSelect',unique(providerRows.map(x=>x.State)));
+}
+function setView(id){
+  $$('.view').forEach(x=>x.classList.toggle('active',x.id===id));
+  $$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));
+  window.scrollTo({top:$('.toolbar').offsetTop-8,behavior:'smooth'});
+}
+
+function recordRow(x){
+  return `<div class="record-row" data-record="${x._id}" tabindex="0">
+    <div class="record-person"><b>${esc(x.Entity)}</b><span>${x.Type==='Group'?'Group enrollment':effectiveText(x)}</span></div>
+    ${statusPill(x.Status)}
+  </div>`
+}
+function subsection(title,rows,extraClass=''){
+  if(!rows.length)return'';
+  return `<section class="subsection ${extraClass}"><div class="subsection-title"><h4>${title}</h4><span>${rows.length} ${rows.length===1?'record':'records'}</span></div><div class="record-grid">${sortRows(rows).map(recordRow).join('')}</div></section>`
+}
+function insuranceCard(key,rows){
+  const [payer,state]=key.split('|||');
+  const group=findGroup(rows),providers=rows.filter(x=>x.Type==='Provider');
+  const approved=providers.filter(x=>x.Status==='Approved'),other=providers.filter(x=>x.Status!=='Approved');
+  const pct=providers.length?Math.round(approved.length/providers.length*100):0;
+  const totalOther=other.length;
+  return `<article class="insurance-card" data-plan="${esc(key)}">
+    <div class="insurance-head" tabindex="0">
+      <div class="payer-title"><div class="payer-icon">${esc(planInitials(payer))}</div><div><h3>${esc(payer)}</h3><p>${esc(state)} · ${providers.length} listed providers</p></div></div>
+      <div class="count-block"><label>Group enrollment</label>${group?statusPill(group.Status):'<b>Not listed</b>'}</div>
+      <div class="progress-wrap"><div class="count-block"><label>Provider approvals</label><b>${approved.length} of ${providers.length}</b></div><div class="progress-line"><span style="width:${pct}%"></span></div></div>
+      <div>${approved.length?`<span class="status-pill approved">${approved.length} approved</span>`:`<span class="status-pill internal">No approvals yet</span>`}</div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="insurance-body">
+      ${group?`<div class="group-strip" data-record="${group._id}" tabindex="0"><div class="group-strip-left"><b>Group enrollment</b><span>${effectiveText(group)}</span></div>${statusPill(group.Status)}</div>`:''}
+      ${subsection('Approved providers',approved)}
+      <div class="nonapproved">${subsection('Other enrollment records',other)}</div>
+      ${totalOther?`<button class="more-bar" data-show-more>${totalOther} additional ${totalOther===1?'record':'records'} · Show pending and denied</button>`:''}
+    </div>
+  </article>`
+}
+function renderInsurance(){
+  const q=$('#insuranceSearch').value.trim().toLowerCase(),selected=$('#insuranceSelect').value,state=$('#stateSelect').value;
+  let keys=allPlanKeys().filter(k=>{
+    const rows=payerGroups[k],[payer,st]=k.split('|||');
+    const hay=`${payer} ${st} ${rows.map(x=>x.Entity).join(' ')}`.toLowerCase();
+    return (!q||hay.includes(q))&&(!selected||k===selected)&&(!state||st===state);
+  });
+  keys.sort((a,b)=>{
+    if(insuranceApprovedFirst){
+      const aa=providerApproved(payerGroups[a])+(findGroup(payerGroups[a])?.Status==='Approved'?1:0);
+      const bb=providerApproved(payerGroups[b])+(findGroup(payerGroups[b])?.Status==='Approved'?1:0);
+      if(bb!==aa)return bb-aa;
+    }
+    return planLabel(a).localeCompare(planLabel(b));
+  });
+  $('#insuranceList').innerHTML=keys.length?keys.map(k=>insuranceCard(k,payerGroups[k])).join(''):'<div class="empty">No insurance plans match these filters.</div>';
+  bindCards('#insuranceList','.insurance-card','.insurance-head');
+}
+function providerCard(name,rows){
+  const approved=rows.filter(x=>x.Status==='Approved'),other=rows.filter(x=>x.Status!=='Approved');
+  const pct=rows.length?Math.round(approved.length/rows.length*100):0;
+  return `<article class="provider-card" data-provider="${esc(name)}">
+    <div class="provider-head" tabindex="0">
+      <div class="person-title"><div class="avatar">${esc(initials(name))}</div><div><h3>${esc(name)}</h3><p>${rows.length} payer ${rows.length===1?'record':'records'}</p></div></div>
+      <div class="count-block"><label>Approved payers</label><b>${approved.length} of ${rows.length}</b></div>
+      <div class="progress-wrap"><div class="count-block"><label>Approval progress</label><b>${pct}%</b></div><div class="progress-line"><span style="width:${pct}%"></span></div></div>
+      <div>${approved.length?`<span class="status-pill approved">${approved.length} approved</span>`:`<span class="status-pill internal">No approvals yet</span>`}</div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="provider-body">
+      ${subsection('Approved insurance plans',approved)}
+      <div class="nonapproved">${subsection('Other insurance records',other)}</div>
+      ${other.length?`<button class="more-bar" data-show-more>${other.length} additional ${other.length===1?'record':'records'} · Show pending and denied</button>`:''}
+    </div>
+  </article>`
+}
+function renderProviders(){
+  const q=$('#providerSearch').value.trim().toLowerCase(),selected=$('#providerSelect').value,state=$('#providerStateSelect').value;
+  let names=Object.keys(providerGroups).filter(name=>{
+    const rows=providerGroups[name];
+    const hay=`${name} ${rows.map(x=>`${x.Payer} ${x.State}`).join(' ')}`.toLowerCase();
+    return (!q||hay.includes(q))&&(!selected||name===selected)&&(!state||rows.some(x=>x.State===state));
+  });
+  names.sort((a,b)=>{
+    if(providerApprovedFirst){const d=approvedCount(providerGroups[b])-approvedCount(providerGroups[a]);if(d)return d}
+    return a.localeCompare(b);
+  });
+  $('#providerList').innerHTML=names.length?names.map(n=>providerCard(n,providerGroups[n])).join(''):'<div class="empty">No providers match these filters.</div>';
+  bindCards('#providerList','.provider-card','.provider-head');
+}
+function bindCards(rootSel,cardSel,headSel){
+  $$(headSel,$(rootSel)).forEach(head=>{
+    const toggle=()=>head.closest(cardSel).classList.toggle('open');
+    head.addEventListener('click',toggle);head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})
+  });
+  $$('[data-show-more]',$(rootSel)).forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation();const card=btn.closest(cardSel);card.classList.toggle('show-all');
+    const shown=card.classList.contains('show-all');const n=card.querySelectorAll('.nonapproved .record-row').length;
+    btn.textContent=shown?'Hide pending and denied':`${n} additional ${n===1?'record':'records'} · Show pending and denied`;
+  }));
+  $$('[data-record]',$(rootSel)).forEach(row=>{
+    row.addEventListener('click',e=>{e.stopPropagation();openRecord(Number(row.dataset.record))});
+    row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openRecord(Number(row.dataset.record))}})
+  });
+}
+function openRecord(id){
+  const x=details.find(r=>r._id===id);if(!x)return;
+  $('#modalHeading').textContent=x.Entity;
+  $('#modalSubheading').textContent=`${x.Payer} · ${x.State} · ${x.Type} enrollment`;
+  const fields=[
+    ['Status',friendly(x.Status)],['Payer',x.Payer],['State',x.State],['Enrollment type',x.Type],
+    ['Effective date',x['Effective Date']],['Provider number',x['Provider Number']],['Enrollment ID',x['Enrollment ID']],['Task ID',x['Task ID']],
+    ['Missing category',x['Missing Category']],['Missing details',x['Missing Details']],['Missing status',x['Missing Status']],['Received information',x['Received Info']]
+  ];
+  $('#modalBody').innerHTML=`<div class="detail-status">${statusPill(x.Status)}</div><div class="detail-grid">${fields.map(([a,b])=>`<div class="detail-item"><label>${esc(a)}</label><div>${esc(b)}</div></div>`).join('')}</div>${x.Type==='Provider'?providerContext(x.Entity,x._id):''}`;
+  bindModalRecords();showModal();
+}
+function providerContext(name,currentId){
+  const rows=sortRows(providerGroups[name]||[]).filter(x=>x._id!==currentId);
+  if(!rows.length)return'';
+  return `<section class="provider-modal-section"><h4>Other payer records for this provider</h4>${rows.map(x=>`<div class="modal-record" data-modal-record="${x._id}"><div><b>${esc(x.Payer)} · ${esc(x.State)}</b><span>${effectiveText(x)}</span></div>${statusPill(x.Status)}</div>`).join('')}</section>`
+}
+function openProvider(name){
+  const rows=sortRows(providerGroups[name]||[]);
+  $('#modalHeading').textContent=name;
+  $('#modalSubheading').textContent=`${approvedCount(rows)} approved of ${rows.length} payer records`;
+  $('#modalBody').innerHTML=`<section class="provider-modal-section" style="margin-top:0"><h4>Complete payer history</h4>${rows.map(x=>`<div class="modal-record" data-modal-record="${x._id}"><div><b>${esc(x.Payer)} · ${esc(x.State)}</b><span>${effectiveText(x)}</span></div>${statusPill(x.Status)}</div>`).join('')}</section>`;
+  bindModalRecords();showModal();
+}
+function bindModalRecords(){$$('[data-modal-record]').forEach(x=>x.addEventListener('click',()=>openRecord(Number(x.dataset.modalRecord))))}
+function showModal(){$('#modalBackdrop').classList.add('open');$('#modalBackdrop').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeModal(){$('#modalBackdrop').classList.remove('open');$('#modalBackdrop').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function toggleAll(){
+  allExpanded=!allExpanded;
+  const active=$('.view.active');$$('.insurance-card,.provider-card',active).forEach(x=>x.classList.toggle('open',allExpanded));
+  $('#expandAllBtn').textContent=allExpanded?'Collapse all':'Expand all';
+}
+function bindUI(){
+  $$('.tab').forEach(x=>x.addEventListener('click',()=>{allExpanded=false;$('#expandAllBtn').textContent='Expand all';setView(x.dataset.view)}));
+  ['#insuranceSearch','#insuranceSelect','#stateSelect'].forEach(s=>$(s).addEventListener('input',renderInsurance));
+  ['#providerSearch','#providerSelect','#providerStateSelect'].forEach(s=>$(s).addEventListener('input',renderProviders));
+  $('#approvedFirstToggle').addEventListener('click',()=>{insuranceApprovedFirst=!insuranceApprovedFirst;$('#approvedFirstToggle').classList.toggle('on',insuranceApprovedFirst);renderInsurance()});
+  $('#providerApprovedFirstToggle').addEventListener('click',()=>{providerApprovedFirst=!providerApprovedFirst;$('#providerApprovedFirstToggle').classList.toggle('on',providerApprovedFirst);renderProviders()});
+  $('#expandAllBtn').addEventListener('click',toggleAll);
+  $('#modalClose').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+}
+renderHero();initSelects();renderInsurance();renderProviders();bindUI();
+</script>
+</body>
+</html>
